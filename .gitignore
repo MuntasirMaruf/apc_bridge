@@ -1,0 +1,36 @@
+# Local agent & step-by-step guideline docs
+AGENTS.md
+guideline.md
+
+# Visual Studio & .NET build outputs
+bin/
+obj/
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+TestResults/
+.dotnet_tmp/
+
+# Local runtime config, contact cache & WebSocket auth tokens
+settings.json
+contacts.json
+commands.json
+
+# Android / Gradle / Kotlin (for Phase 3)
+.gradle/
+build/
+*/build/
+.idea/
+*.iml
+local.properties
+*.apk
+*.aab
+*.keystore
+*.jks
+
+# Windows OS files
+Thumbs.db
+Desktop.ini
+ehthumbs.db
