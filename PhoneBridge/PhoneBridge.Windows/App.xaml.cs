@@ -10,6 +10,7 @@ namespace PhoneBridge
         private const string SingleInstanceMutexName = @"Local\PhoneBridge_SingleInstance_Mutex";
 
         private Mutex? _instanceMutex;
+        private SettingsStore? _settingsStore;
         private TrayHost? _trayHost;
 
         // Application Startup
@@ -32,8 +33,9 @@ namespace PhoneBridge
                 return;
             }
 
-            // First copy: start the headless system-tray controller.
-            _trayHost = new TrayHost(this);
+            // Create settings storage first, then pass it into the tray controller.
+            _settingsStore = new SettingsStore();
+            _trayHost = new TrayHost(this, _settingsStore);
             _trayHost.Initialize();
         }
 
